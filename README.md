@@ -1,20 +1,112 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# Amit Halder — CRT Terminal Developer Portfolio
 
-# Run and deploy your AI Studio app
+A 90s phosphor-green CRT terminal portfolio for **Amit Halder** (AI & Backend Developer, M.Sc. Mathematics, SVNIT '25), built as a self-contained `index.html` with inline CSS, zero-dependency vanilla JavaScript, and automated GitHub Pages deployment via Vite and GitHub Actions.
 
-This contains everything you need to run your app locally.
+**Live Site (GitHub Pages):** `https://amitkumh9529.github.io/portfolio/`
 
-View your app in AI Studio: https://ai.studio/apps/897db176-a284-4be8-a127-9ae3e568b405
+---
 
-## Run Locally
+## Features
 
-**Prerequisites:**  Node.js
+- **Retro CRT Terminal Aesthetic:** Phosphor-green palette (`#39ff6a` on `#070b08`), subtle scanline overlay, `VT323` display headings, and `IBM Plex Mono` body typography.
+- **Pixel-Dust Portrait Canvas:** Renders a local portrait image (`public/assets/aistudio/amit_photo_7739cf7f.png`) onto an HTML5 `<canvas>` with subtle outer-edge pixel dust specks and CRT tinting.
+- **Interactive Vanilla JS Controls:**
+  - Role typing animation in the hero section.
+  - Multi-category project filter (`All`, `AI & Agents`, `RAG & Vision`, `Backend`) with live result counter.
+  - Native `<dialog>` modal (`Inspect Spec`) for viewing project architecture and tech stack details.
+  - One-click **Copy Email** button with `aria-live` status feedback.
+- **Accessibility & Reduced Motion:** Includes a keyboard skip link, `focus-visible` outlines, ARIA `progressbar` / `dialog` / `status` attributes, and `@media (prefers-reduced-motion: reduce)` support.
 
+---
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+## Featured Projects
+
+| # | Project | Focus | Repository |
+| --- | --- | --- | --- |
+| 01 | **StockOut-Detector** | YOLO11n retail shelf void detection, ROI zones, $N$-frame alert persistence & Streamlit dashboard | [amitkumh9529/StockOut-Detector](https://github.com/amitkumh9529/StockOut-Detector) |
+| 02 | **REXAI** | Multi-tenant voice AI assistant builder & embeddable `<script>` widget with Gemini & Razorpay | [amitkumh9529/RexAI](https://github.com/amitkumh9529/RexAI) |
+| 03 | **AutoMate AI** | Agentic workspace automating Gmail, Calendar & Instagram via LangGraph HITL & MCP server | [amitkumh9529/Agentic-Automate-AI-Project](https://github.com/amitkumh9529/Agentic-Automate-AI-Project) |
+| 04 | **Kora AI** | 5-tier microservices AI workspace with 8-agent LangGraph routing, Qdrant RAG & Redis rate limiting | [amitkumh9529/KORAAI](https://github.com/amitkumh9529/KORAAI) |
+| 05 | **DocuMind RAG** | FastAPI enterprise RAG assistant with LangGraph guardrails, Cohere, Pinecone, S3 & AWS CI/CD | [amitkumh9529/Docmind-RAG](https://github.com/amitkumh9529/Docmind-RAG) |
+
+---
+
+## Repository Structure
+
+```text
+.
+├── .github/
+│   └── workflows/
+│       └── deploy.yml          # GitHub Actions workflow for GitHub Pages
+├── public/
+│   └── assets/
+│       └── aistudio/
+│           └── amit_photo_7739cf7f.png
+├── src/                        # Vite entry files
+├── index.html                  # Self-contained single-file portfolio (HTML, CSS, JS)
+├── package.json                # Scripts and Vite configuration dependencies
+├── portfolio.test.ts           # Node.js test suite for structure, DOM behavior, and canvas safety
+├── tsconfig.json               # TypeScript configuration
+└── vite.config.ts              # Vite config (relative base './' for GitHub Pages)
+```
+
+---
+
+## Local Development
+
+**Prerequisites:** Node.js v22+ (for running `portfolio.test.ts` natively with `node --test`).
+
+1. **Install dependencies:**
+   ```bash
+   npm install
+   ```
+
+2. **Start the local dev server** (runs on `http://localhost:3000`):
+   ```bash
+   npm run dev
+   ```
+
+3. **Build & preview the production bundle:**
+   ```bash
+   npm run build
+   npm run preview
+   ```
+
+---
+
+## Running Tests
+
+Run the portfolio test suite with Node's built-in test runner:
+
+```bash
+node --test portfolio.test.ts
+```
+
+This verifies:
+- Single-file structure (`<style>`, `<script>`, Google Fonts, no external `/src/` script tags)
+- Semantic landmarks, accessibility attributes, portrait `data-src`, and all 5 project links
+- Inline JavaScript execution (category filtering, `<dialog>` open/close, and copy email handler)
+- Safe fallback handling when portrait image loading fails
+
+---
+
+## Deployment (GitHub Pages)
+
+This repository includes [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) for automated deployment:
+
+1. Push your changes to the `main` branch:
+   ```bash
+   git add .
+   git commit -m "Update portfolio and deploy to GitHub Pages"
+   git push origin main
+   ```
+2. On GitHub, go to **Settings → Pages** and set **Build and deployment → Source** to **GitHub Actions**.
+3. Once the workflow completes, the site will be live at `https://amitkumh9529.github.io/portfolio/`.
+
+---
+
+## Contact
+
+- **Email:** [amith3169@gmail.com](mailto:amith3169@gmail.com)
+- **GitHub:** [github.com/amitkumh9529](https://github.com/amitkumh9529)
+- **LinkedIn:** [linkedin.com/in/amit-halder-8b2179197](https://www.linkedin.com/in/amit-halder-8b2179197/)
