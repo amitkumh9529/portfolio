@@ -1,6 +1,6 @@
 {
-  "name": "CRT Terminal Developer Portfolio",
-  "description": "Single-file 90s CRT terminal retro developer portfolio built with semantic HTML, inline CSS, and vanilla JavaScript.",
+  "name": "Amit Halder Developer Portfolio",
+  "description": "Single-file retro developer portfolio built with semantic HTML, inline CSS, and vanilla JavaScript.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

@@ -8,22 +8,22 @@
        PAGE TITLE & SOCIAL META TAGS
        ========================================================= -->
   <title>Amit Halder — AI &amp; Backend Developer</title>
-  <meta name="description" content="CRT terminal developer portfolio of Amit Halder — AI & Backend Developer building LangGraph agents, RAG systems, computer vision pipelines, and scalable microservices." />
+  <meta name="description" content="Developer portfolio of Amit Halder — AI & Backend Developer building LangGraph agents, RAG systems, computer vision pipelines, and scalable microservices." />
   <meta property="og:title" content="Amit Halder — AI & Backend Developer" />
   <meta property="og:description" content="AI & Backend Developer portfolio showcasing LangGraph multi-agent systems, enterprise RAG, MCP servers, microservices, and computer vision." />
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary_large_image" />
 
-  <!-- Google Fonts: VT323 (CRT display headers) & IBM Plex Mono (crisp body text) -->
+  <!-- Google Fonts: VT323 (display headers) & IBM Plex Mono (crisp body text) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=VT323&display=swap" rel="stylesheet" />
 
   <style>
     /* =========================================================
-       THEME TOKENS — Option A: 90s Terminal / CRT (Phosphor Green)
+       THEME TOKENS — Phosphor Green
        Change --accent & --accent-glow to #ffb000 / rgba(255,176,0,0.28)
-       if you prefer a classic P3 Amber CRT monitor look.
+       if you prefer a classic P3 Amber look.
        ========================================================= */
     :root {
       --bg-canvas: #070b08;
@@ -71,7 +71,7 @@
       overflow-x: hidden;
     }
 
-    /* Subtle CRT Scanlines Overlay (non-interactive, gentle opacity for readability) */
+    /* Subtle Scanlines Overlay (non-interactive, gentle opacity for readability) */
     body::after {
       content: "";
       position: fixed;
@@ -334,10 +334,10 @@
       vertical-align: -0.14em;
       margin-left: 0.15rem;
       box-shadow: 0 0 8px var(--accent-glow);
-      animation: crt-blink 1s steps(1, end) infinite;
+      animation: cursor-blink 1s steps(1, end) infinite;
     }
 
-    @keyframes crt-blink {
+    @keyframes cursor-blink {
       0%, 49% { opacity: 1; }
       50%, 100% { opacity: 0; }
     }
@@ -356,7 +356,7 @@
       gap: 1rem;
     }
 
-    /* Retro Terminal Buttons */
+    /* Retro Buttons */
     .btn {
       display: inline-flex;
       align-items: center;
@@ -417,9 +417,9 @@
     }
 
     /* =========================================================
-       2. ABOUT SECTION (Terminal Output Frame)
+       2. ABOUT SECTION (Profile Output Frame)
        ========================================================= */
-    .terminal-window {
+    .profile-window {
       background-color: var(--bg-surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
@@ -427,7 +427,7 @@
       overflow: hidden;
     }
 
-    .terminal-bar {
+    .profile-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -438,7 +438,7 @@
       color: var(--text-muted);
     }
 
-    .terminal-dots {
+    .profile-dots {
       display: flex;
       align-items: center;
       gap: 0.45rem;
@@ -447,11 +447,11 @@
       letter-spacing: 0.05em;
     }
 
-    .terminal-body {
+    .profile-body {
       padding: 1.75rem;
     }
 
-    .terminal-command {
+    .profile-command {
       margin: 0 0 1rem;
       color: var(--accent);
       font-size: 0.92rem;
@@ -911,7 +911,7 @@
         padding: 3rem 0;
       }
 
-      .terminal-body,
+      .profile-body,
       .contact-panel {
         padding: 1.25rem;
       }
@@ -1006,7 +1006,7 @@
           </div>
         </div>
 
-        <!-- Pixel-Dust Portfolio Portrait (sampled from local photo onto CRT canvas) -->
+        <!-- Pixel-Dust Portfolio Portrait (sampled from local photo onto canvas) -->
         <figure class="hero-media">
           <canvas
             id="hero-pixel-dust"
@@ -1019,14 +1019,14 @@
           >Phosphor-green pixel-dust portfolio portrait of Amit Halder</canvas>
           <figcaption class="hero-media-caption">
             <span>amit_halder.png</span>
-            <span>crt · 10% px</span>
+            <span>pixel · 10% px</span>
           </figcaption>
         </figure>
       </div>
     </section>
 
     <!-- =========================================================
-         SECTION 2: ABOUT (Styled as Terminal Output)
+         SECTION 2: ABOUT
          ========================================================= -->
     <section id="about" aria-labelledby="about-heading">
       <div class="container">
@@ -1035,13 +1035,13 @@
           <h2 id="about-heading" class="section-title">About Me</h2>
         </div>
 
-        <div class="terminal-window">
-          <div class="terminal-bar">
+        <div class="profile-window">
+          <div class="profile-bar">
             <span>about.txt — bash (80x24)</span>
-            <span class="terminal-dots" aria-hidden="true">[ - ] [ □ ] [ × ]</span>
+            <span class="profile-dots" aria-hidden="true">[ - ] [ □ ] [ × ]</span>
           </div>
-          <div class="terminal-body">
-            <p class="terminal-command">$ cat ~/about.txt</p>
+          <div class="profile-body">
+            <p class="profile-command">$ cat ~/about.txt</p>
             <div class="about-grid">
               <div>
                 <p class="about-bio">
@@ -1643,7 +1643,7 @@
               bctx.imageSmoothingEnabled = true;
             }
 
-            // 3. Very subtle 10% CRT phosphor tint & fine micro-scanline mesh
+            // 3. Very subtle 10% phosphor tint & fine micro-scanline mesh
             bctx.globalAlpha = 0.1;
             bctx.fillStyle = '#184a26';
             bctx.fillRect(0, 0, size, size);
