@@ -1,4 +1,4 @@
-# Amit Halder — Developer Portfolio
+# Amit Halder — Developer Portfolio Website
 
 A phosphor-green retro developer portfolio for **Amit Halder** (AI & Backend Developer, M.Sc. Mathematics, SVNIT '25), built as a self-contained `index.html` with inline CSS, zero-dependency vanilla JavaScript, and automated GitHub Pages deployment via Vite and GitHub Actions.
 
