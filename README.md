@@ -1,6 +1,6 @@
 # Amit Halder — Developer Portfolio Website
 
-A phosphor-green retro developer portfolio for **Amit Halder** (AI & Backend Developer, M.Sc. Mathematics, SVNIT '25), built as a self-contained `index.html` with inline CSS, zero-dependency vanilla JavaScript, and automated GitHub Pages deployment via Vite and GitHub Actions.
+A dark midnight-blue retro developer portfolio for **Amit Halder** (AI & Backend Developer, M.Sc. Mathematics, SVNIT '25), built as a self-contained `index.html` with inline CSS, zero-dependency vanilla JavaScript, and automated GitHub Pages deployment via Vite and GitHub Actions.
 
 **Live Site (GitHub Pages):** `https://amitkumh9529.github.io/portfolio/`
 
@@ -8,8 +8,9 @@ A phosphor-green retro developer portfolio for **Amit Halder** (AI & Backend Dev
 
 ## Features
 
-- **Retro Monospace Aesthetic:** Phosphor-green palette (`#39ff6a` on `#070b08`), subtle scanline overlay, `VT323` display headings, and `IBM Plex Mono` body typography.
-- **Pixel-Dust Portrait Canvas:** Renders a local portrait image (`public/assets/aistudio/amit_photo_7739cf7f.png`) onto an HTML5 `<canvas>` with subtle outer-edge pixel dust specks and phosphor tinting.
+- **Dark Midnight-Blue Aesthetic:** Deep navy-dark canvas (`#060913`) with cool sky-blue accents (`#38bdf8`), subtle scanline overlay, `VT323` display headings, and `IBM Plex Mono` body typography.
+- **Ambient Snowfall Particles:** Full-viewport HTML5 `<canvas>` snowfall effect with multi-depth icy white/blue flakes, wind sway, DPR scaling, and automatic pause under `prefers-reduced-motion`.
+- **Pixel-Dust Portrait Canvas:** Renders a local portrait image (`public/assets/aistudio/amit_photo_7739cf7f.png`) onto an HTML5 `<canvas>` with subtle outer-edge pixel dust specks and cool blue tinting.
 - **Interactive Vanilla JS Controls:**
   - Role typing animation in the hero section.
   - Multi-category project filter (`All`, `AI & Agents`, `RAG & Vision`, `Backend`) with live result counter.

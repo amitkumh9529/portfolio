@@ -21,22 +21,20 @@
 
   <style>
     /* =========================================================
-       THEME TOKENS — Phosphor Green
-       Change --accent & --accent-glow to #ffb000 / rgba(255,176,0,0.28)
-       if you prefer a classic P3 Amber look.
+       THEME TOKENS — Dark Midnight Blue
        ========================================================= */
     :root {
-      --bg-canvas: #070b08;
-      --bg-surface: #0d140f;
-      --bg-surface-hover: #131e16;
-      --border: #21442a;
-      --border-strong: #39ff6a;
-      --text-primary: #d9fce2;
-      --text-muted: #88c798;
-      --accent: #39ff6a;
-      --accent-ink: #051409;
-      --accent-amber: #ffbe55;
-      --accent-glow: rgba(57, 255, 106, 0.25);
+      --bg-canvas: #060913;
+      --bg-surface: #0b1222;
+      --bg-surface-hover: #111c33;
+      --border: #1e3358;
+      --border-strong: #38bdf8;
+      --text-primary: #e2efff;
+      --text-muted: #88a9d4;
+      --accent: #38bdf8;
+      --accent-ink: #04101f;
+      --accent-secondary: #7dd3fc;
+      --accent-glow: rgba(56, 189, 248, 0.28);
 
       --font-display: 'VT323', ui-monospace, 'Cascadia Mono', 'Courier New', monospace;
       --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
@@ -66,9 +64,19 @@
       min-height: 100vh;
       background-color: var(--bg-canvas);
       background-image:
-        radial-gradient(ellipse at 50% 0%, rgba(57, 255, 106, 0.06) 0%, transparent 65%),
-        radial-gradient(circle at 50% 50%, transparent 60%, rgba(0, 0, 0, 0.55) 100%);
+        radial-gradient(ellipse at 50% 0%, rgba(56, 189, 248, 0.09) 0%, transparent 65%),
+        radial-gradient(circle at 50% 50%, transparent 60%, rgba(2, 4, 10, 0.65) 100%);
       overflow-x: hidden;
+    }
+
+    /* Full-Viewport Snowfall Particles Canvas */
+    .snowfall-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 40;
     }
 
     /* Subtle Scanlines Overlay (non-interactive, gentle opacity for readability) */
@@ -125,7 +133,7 @@
        ========================================================= */
     .site-header {
       border-bottom: 1px solid var(--border);
-      background: rgba(7, 11, 8, 0.94);
+      background: rgba(6, 9, 19, 0.94);
       position: sticky;
       top: 0;
       z-index: 50;
@@ -190,19 +198,19 @@
       text-decoration: none;
       white-space: nowrap;
       flex-shrink: 0;
-      box-shadow: 3px 3px 0 #185e2a;
+      box-shadow: 3px 3px 0 #123e73;
       transition: transform var(--transition-fast), box-shadow var(--transition-fast), background-color var(--transition-fast);
     }
 
     .header-cta:hover {
-      background-color: #62ff89;
+      background-color: #7dd3fc;
       transform: translate(-1px, -1px);
-      box-shadow: 4px 4px 0 #185e2a;
+      box-shadow: 4px 4px 0 #123e73;
     }
 
     .header-cta:active {
       transform: translate(2px, 2px);
-      box-shadow: 1px 1px 0 #185e2a;
+      box-shadow: 1px 1px 0 #123e73;
     }
 
     /* =========================================================
@@ -263,7 +271,7 @@
       background-color: var(--bg-surface);
       border: 1px solid var(--border);
       padding: 0.75rem;
-      box-shadow: 6px 6px 0 #030504;
+      box-shadow: 6px 6px 0 #02040a;
       width: 300px;
       justify-self: end;
       flex-shrink: 0;
@@ -274,7 +282,7 @@
       width: 100%;
       height: auto;
       aspect-ratio: 1 / 1;
-      background-color: #050906;
+      background-color: #040711;
       border: 1px solid var(--border);
     }
 
@@ -294,7 +302,7 @@
 
     .hero-eyebrow {
       font-size: 0.9rem;
-      color: var(--accent-amber);
+      color: var(--accent-secondary);
       margin: 0 0 0.75rem;
       letter-spacing: 0.04em;
     }
@@ -321,7 +329,7 @@
     }
 
     .prompt-glyph {
-      color: var(--accent-amber);
+      color: var(--accent-secondary);
       user-select: none;
       margin-right: 0.4rem;
     }
@@ -378,41 +386,41 @@
       background-color: var(--accent);
       color: var(--accent-ink);
       border: 1px solid var(--accent);
-      box-shadow: 4px 4px 0 #185e2a;
+      box-shadow: 4px 4px 0 #123e73;
     }
 
     .btn-primary:hover {
-      background-color: #62ff89;
+      background-color: #7dd3fc;
       transform: translate(-1px, -1px);
-      box-shadow: 5px 5px 0 #185e2a;
+      box-shadow: 5px 5px 0 #123e73;
     }
 
     .btn-primary:active {
       transform: translate(2px, 2px);
-      box-shadow: 1px 1px 0 #185e2a;
+      box-shadow: 1px 1px 0 #123e73;
     }
 
     .btn-secondary {
       background-color: var(--bg-surface);
       color: var(--accent);
       border: 1px solid var(--border-strong);
-      box-shadow: 4px 4px 0 #12331b;
+      box-shadow: 4px 4px 0 #0e2447;
     }
 
     .btn-secondary:hover {
       background-color: var(--bg-surface-hover);
       transform: translate(-1px, -1px);
-      box-shadow: 5px 5px 0 #12331b;
+      box-shadow: 5px 5px 0 #0e2447;
     }
 
     .btn-secondary:active {
       transform: translate(2px, 2px);
-      box-shadow: 1px 1px 0 #12331b;
+      box-shadow: 1px 1px 0 #0e2447;
     }
 
     .copy-feedback {
       font-size: 0.85rem;
-      color: var(--accent-amber);
+      color: var(--accent-secondary);
       min-height: 1.4em;
     }
 
@@ -423,7 +431,7 @@
       background-color: var(--bg-surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      box-shadow: 6px 6px 0 #030504;
+      box-shadow: 6px 6px 0 #02040a;
       overflow: hidden;
     }
 
@@ -432,7 +440,7 @@
       align-items: center;
       justify-content: space-between;
       padding: 0.65rem 1rem;
-      background-color: #111c14;
+      background-color: #0f1930;
       border-bottom: 1px solid var(--border);
       font-size: 0.82rem;
       color: var(--text-muted);
@@ -489,7 +497,7 @@
       justify-content: space-between;
       gap: 1rem;
       font-size: 0.88rem;
-      border-bottom: 1px dashed rgba(33, 68, 42, 0.7);
+      border-bottom: 1px dashed rgba(30, 51, 88, 0.75);
       padding-bottom: 0.55rem;
     }
 
@@ -530,7 +538,7 @@
       font-family: var(--font-display);
       font-size: 1.65rem;
       font-weight: 400;
-      color: var(--accent-amber);
+      color: var(--accent-secondary);
       margin: 0 0 1.25rem;
       padding-bottom: 0.6rem;
       border-bottom: 1px solid var(--border);
@@ -666,7 +674,7 @@
 
     .project-kicker {
       font-size: 0.78rem;
-      color: var(--accent-amber);
+      color: var(--accent-secondary);
       margin: 0 0 0.4rem;
       font-variant-numeric: tabular-nums;
     }
@@ -735,7 +743,7 @@
       background-color: var(--bg-surface);
       color: var(--text-primary);
       border: 1px solid var(--accent);
-      box-shadow: 0 0 0 1px var(--border), 8px 8px 0 #030504;
+      box-shadow: 0 0 0 1px var(--border), 8px 8px 0 #02040a;
       max-width: 640px;
       width: calc(100% - 2rem);
       padding: 0;
@@ -744,7 +752,7 @@
     }
 
     dialog.retro-dialog::backdrop {
-      background-color: rgba(4, 7, 5, 0.82);
+      background-color: rgba(3, 6, 14, 0.84);
     }
 
     .dialog-header {
@@ -753,7 +761,7 @@
       justify-content: space-between;
       gap: 1rem;
       padding: 0.85rem 1.25rem;
-      background-color: #111c14;
+      background-color: #0f1930;
       border-bottom: 1px solid var(--border);
     }
 
@@ -937,6 +945,10 @@
         opacity: 1;
       }
 
+      .snowfall-canvas {
+        display: none;
+      }
+
       .project-card:hover,
       .btn:hover,
       .btn:active,
@@ -948,6 +960,7 @@
   </style>
 </head>
 <body>
+  <canvas id="snowfall-canvas" class="snowfall-canvas" aria-hidden="true"></canvas>
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
   <!-- =========================================================
@@ -1013,10 +1026,10 @@
             class="hero-canvas"
             width="320"
             height="320"
-            data-src="../assets/aistudio/amit_photo_7739cf7f.png"
+            data-src="./assets/aistudio/amit_photo_7739cf7f.png"
             role="img"
-            aria-label="Phosphor-green pixel-dust portfolio portrait of Amit Halder"
-          >Phosphor-green pixel-dust portfolio portrait of Amit Halder</canvas>
+            aria-label="Blue pixel-dust portfolio portrait of Amit Halder"
+          >Blue pixel-dust portfolio portrait of Amit Halder</canvas>
           <figcaption class="hero-media-caption">
             <span>amit_halder</span>
             <!-- <span>pixel · 10% px</span> -->
@@ -1592,7 +1605,7 @@
               dust.push({
                 x: x,
                 y: y,
-                color: rand() > 0.84 ? '#ffbe55' : '#39ff6a',
+                color: rand() > 0.84 ? '#bae6fd' : '#38bdf8',
                 baseAlpha: 0.25 + rand() * 0.45,
                 phase: rand() * Math.PI * 2
               });
@@ -1643,13 +1656,13 @@
               bctx.imageSmoothingEnabled = true;
             }
 
-            // 3. Very subtle 10% phosphor tint & fine micro-scanline mesh
-            bctx.globalAlpha = 0.1;
-            bctx.fillStyle = '#184a26';
+            // 3. Very subtle blue glow tint & fine micro-scanline mesh
+            bctx.globalAlpha = 0.12;
+            bctx.fillStyle = '#102a52';
             bctx.fillRect(0, 0, size, size);
 
             bctx.globalAlpha = 0.1;
-            bctx.fillStyle = '#050906';
+            bctx.fillStyle = '#040711';
             for (var sy = 0; sy < size; sy += 4) {
               bctx.fillRect(0, sy, size, 1);
             }
@@ -1662,7 +1675,7 @@
         }
 
         function drawFrame(tick) {
-          ctx.fillStyle = '#050906';
+          ctx.fillStyle = '#040711';
           ctx.fillRect(0, 0, size, size);
 
           if (basePhotoCanvas) {
@@ -1713,11 +1726,111 @@
         }
       }
 
+      /* ---------------------------------------------------------
+         6. Ambient Snowfall Particle Effect (respects reduced motion)
+         --------------------------------------------------------- */
+      function initSnowfall() {
+        var canvas = document.getElementById('snowfall-canvas');
+        if (!canvas || typeof canvas.getContext !== 'function') return;
+        var ctx = canvas.getContext('2d');
+        if (!ctx) return;
+
+        if (prefersReducedMotion) return;
+
+        var width = window.innerWidth || 1280;
+        var height = window.innerHeight || 720;
+        var dpr = Math.min(window.devicePixelRatio || 1, 2);
+        var flakes = [];
+
+        function createFlake(randomY) {
+          var depth = Math.random(); // 0 = far, 1 = near
+          var radius = 0.9 + depth * 2.1;
+          return {
+            x: Math.random() * width,
+            y: randomY ? Math.random() * height : -8 - Math.random() * 24,
+            radius: radius,
+            speedY: 0.35 + depth * 0.95,
+            windX: (Math.random() - 0.35) * 0.22,
+            swayAmp: 0.25 + Math.random() * 0.55,
+            swayFreq: 0.008 + Math.random() * 0.015,
+            phase: Math.random() * Math.PI * 2,
+            alpha: 0.22 + depth * 0.45,
+            tint: Math.random() > 0.7 ? '125, 211, 252' : '226, 239, 255'
+          };
+        }
+
+        function resizeCanvas() {
+          width = window.innerWidth || 1280;
+          height = window.innerHeight || 720;
+          dpr = Math.min(window.devicePixelRatio || 1, 2);
+          canvas.width = Math.floor(width * dpr);
+          canvas.height = Math.floor(height * dpr);
+          if (typeof ctx.setTransform === 'function') {
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          }
+
+          var targetCount = Math.min(110, Math.max(40, Math.floor((width * height) / 15000)));
+          while (flakes.length < targetCount) {
+            flakes.push(createFlake(true));
+          }
+          if (flakes.length > targetCount) {
+            flakes.length = targetCount;
+          }
+        }
+
+        resizeCanvas();
+        if (typeof window.addEventListener === 'function') {
+          window.addEventListener('resize', resizeCanvas);
+        }
+
+        var lastTime = 0;
+        var elapsed = 0;
+
+        function step(now) {
+          var currentTime = typeof now === 'number' ? now : Date.now();
+          var dt = lastTime ? Math.min(currentTime - lastTime, 50) : 16.67;
+          lastTime = currentTime;
+          var factor = dt / 16.67;
+          elapsed += factor;
+
+          ctx.clearRect(0, 0, width, height);
+
+          for (var i = 0; i < flakes.length; i++) {
+            var f = flakes[i];
+            f.y += f.speedY * factor;
+            f.x += (f.windX + Math.sin(elapsed * f.swayFreq + f.phase) * f.swayAmp) * factor;
+
+            if (f.y > height + 10) {
+              flakes[i] = createFlake(false);
+              continue;
+            }
+            if (f.x > width + 10) f.x = -10;
+            if (f.x < -10) f.x = width + 10;
+
+            ctx.beginPath();
+            ctx.arc(f.x, f.y, f.radius, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(' + f.tint + ', ' + f.alpha.toFixed(2) + ')';
+            ctx.fill();
+          }
+
+          if (typeof window.requestAnimationFrame === 'function') {
+            window.requestAnimationFrame(step);
+          }
+        }
+
+        if (typeof window.requestAnimationFrame === 'function') {
+          window.requestAnimationFrame(step);
+        } else {
+          step(0);
+        }
+      }
+
       initTypingEffect();
       initProjectFilter();
       initProjectDialog();
       initCopyEmail();
       initPixelDustPortrait();
+      initSnowfall();
     })();
   </script>
 </body>

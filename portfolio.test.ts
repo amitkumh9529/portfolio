@@ -26,6 +26,10 @@ test('index.html includes all 5 required sections and accessibility landmarks', 
   assert.match(html, /<section id="contact"/);
   assert.match(html, /<footer class="site-footer">/);
   assert.doesNotMatch(html, /class="brand-pixel-icon"/);
+  assert.match(html, /<canvas[\s\S]*id="snowfall-canvas"[\s\S]*class="snowfall-canvas"[\s\S]*aria-hidden="true">/);
+  assert.match(html, /--bg-canvas:\s*#060913;/);
+  assert.match(html, /--accent:\s*#38bdf8;/);
+  assert.doesNotMatch(html, /#39ff6a/i);
   assert.match(html, /<canvas[\s\S]*id="hero-pixel-dust"[\s\S]*data-src="\.\/assets\/aistudio\/amit_photo_7739cf7f\.png"[\s\S]*role="img"/);
   assert.match(html, /Amit Halder/);
   assert.match(html, /https:\/\/github\.com\/amitkumh9529\/StockOut-Detector/);
@@ -241,4 +245,75 @@ test('pixel-dust portrait safely ignores broken Image elements without throwing'
     if (createdImage.onerror) createdImage.onerror();
     if (intervalFn) intervalFn();
   });
+});
+
+test('snowfall canvas renders animated particles cleanly and respects reduced motion', () => {
+  const scriptMatch = html.match(/<script>([\s\S]*?)<\/script>/);
+  assert.ok(scriptMatch && scriptMatch[1]);
+
+  let arcCalls = 0;
+  let clearCalls = 0;
+  let rafCallback: any = null;
+  const mockSnowCtx = {
+    fillStyle: '',
+    clearRect() {
+      clearCalls++;
+    },
+    setTransform() {},
+    beginPath() {},
+    arc() {
+      arcCalls++;
+    },
+    fill() {},
+  };
+
+  const snowCanvas = {
+    width: 0,
+    height: 0,
+    getContext: (kind: string) => (kind === '2d' ? mockSnowCtx : null),
+  };
+
+  const sandbox: any = {
+    window: {
+      innerWidth: 1280,
+      innerHeight: 720,
+      devicePixelRatio: 1,
+      matchMedia: () => ({matches: false}),
+      addEventListener() {},
+      requestAnimationFrame: (fn: (t: number) => void) => {
+        rafCallback = fn;
+        return 1;
+      },
+    },
+    document: {
+      getElementById: (id: string) => (id === 'snowfall-canvas' ? snowCanvas : null),
+      querySelectorAll: () => [],
+    },
+    navigator: {},
+    setTimeout,
+    clearTimeout,
+    setInterval: () => 1,
+  };
+
+  vm.runInNewContext(scriptMatch[1], sandbox);
+  assert.ok(rafCallback, 'Snowfall should schedule animation frames');
+  rafCallback!(16);
+  assert.ok(clearCalls >= 1, 'Snowfall should clear canvas each frame');
+  assert.ok(arcCalls >= 40, 'Snowfall should draw at least 40 snowflake particles per frame');
+
+  // Verify reduced motion disables snowfall animation
+  let reducedRafCalled = false;
+  const reducedSandbox: any = {
+    ...sandbox,
+    window: {
+      ...sandbox.window,
+      matchMedia: () => ({matches: true}),
+      requestAnimationFrame: () => {
+        reducedRafCalled = true;
+        return 1;
+      },
+    },
+  };
+  vm.runInNewContext(scriptMatch[1], reducedSandbox);
+  assert.equal(reducedRafCalled, false);
 });
