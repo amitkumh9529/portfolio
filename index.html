@@ -811,7 +811,306 @@
     }
 
     /* =========================================================
-       5. CONTACT & FOOTER
+       5. LIVE RESUME SECTION (Synced from DOM + Print-to-PDF)
+       ========================================================= */
+    .resume-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .resume-sync-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.35rem 0.75rem;
+      font-size: 0.82rem;
+      color: var(--accent-secondary);
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    .resume-sync-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
+    }
+
+    .resume-toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .resume-sheet {
+      background-color: #ffffff;
+      color: #111827;
+      border: 1px solid var(--border-strong);
+      box-shadow: 8px 8px 0 #02040a;
+      padding: 2.25rem 2.5rem;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+      font-size: 0.9rem;
+      line-height: 1.45;
+      border-radius: var(--radius);
+    }
+
+    .resume-sheet.resume-sheet--dark {
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+
+    .resume-header {
+      text-align: center;
+      padding-bottom: 0.85rem;
+      margin-bottom: 1rem;
+      border-bottom: 2px solid #1f4e79;
+    }
+
+    .resume-sheet--dark .resume-header {
+      border-bottom-color: var(--accent);
+    }
+
+    .resume-name {
+      margin: 0 0 0.25rem;
+      font-size: 1.65rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #1f4e79;
+    }
+
+    .resume-sheet--dark .resume-name {
+      color: var(--accent);
+    }
+
+    .resume-contact-line {
+      margin: 0;
+      font-size: 0.84rem;
+      color: #374151;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.4rem 0.65rem;
+    }
+
+    .resume-sheet--dark .resume-contact-line {
+      color: var(--text-muted);
+    }
+
+    .resume-contact-line a {
+      color: #1f4e79;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .resume-sheet--dark .resume-contact-line a {
+      color: var(--accent-secondary);
+    }
+
+    .resume-contact-line a:hover {
+      text-decoration: underline;
+    }
+
+    .resume-block {
+      margin-bottom: 1.05rem;
+    }
+
+    .resume-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .resume-block-title {
+      margin: 0 0 0.45rem;
+      padding-bottom: 0.2rem;
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #1f4e79;
+      border-bottom: 1px solid #cbd5e1;
+    }
+
+    .resume-sheet--dark .resume-block-title {
+      color: var(--accent);
+      border-bottom-color: var(--border);
+    }
+
+    .resume-summary-text {
+      margin: 0;
+      font-size: 0.88rem;
+      color: inherit;
+    }
+
+    .resume-skill-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 0.25rem;
+      font-size: 0.86rem;
+    }
+
+    .resume-skill-list strong {
+      color: #0f172a;
+    }
+
+    .resume-sheet--dark .resume-skill-list strong {
+      color: var(--accent-secondary);
+    }
+
+    .resume-project-item {
+      margin-bottom: 0.8rem;
+    }
+
+    .resume-project-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .resume-project-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+      font-size: 0.9rem;
+    }
+
+    .resume-project-head a {
+      color: #1f4e79;
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .resume-sheet--dark .resume-project-head a {
+      color: var(--accent);
+    }
+
+    .resume-project-head a:hover {
+      text-decoration: underline;
+    }
+
+    .resume-project-bullets {
+      margin: 0.25rem 0 0;
+      padding-left: 1.2rem;
+      font-size: 0.85rem;
+    }
+
+    .resume-project-bullets li + li {
+      margin-top: 0.18rem;
+    }
+
+    .resume-edu-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+      font-size: 0.88rem;
+    }
+
+    .resume-edu-degree {
+      margin: 0.15rem 0 0;
+      font-size: 0.86rem;
+      color: #374151;
+    }
+
+    .resume-sheet--dark .resume-edu-degree {
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 600px) {
+      .resume-sheet {
+        padding: 1.25rem;
+      }
+    }
+
+    @media print {
+      @page {
+        size: letter;
+        margin: 0.4in 0.45in;
+      }
+
+      body {
+        background: #ffffff !important;
+        color: #111827 !important;
+      }
+
+      body::after,
+      .snowfall-canvas,
+      .skip-link,
+      .site-header,
+      #hero,
+      #about,
+      #skills,
+      #projects,
+      #contact,
+      .site-footer,
+      #resume .section-header,
+      .resume-toolbar,
+      dialog.retro-dialog {
+        display: none !important;
+      }
+
+      main {
+        padding-bottom: 0 !important;
+      }
+
+      #resume {
+        padding: 0 !important;
+        border: none !important;
+      }
+
+      #resume .container {
+        max-width: none !important;
+        padding: 0 !important;
+      }
+
+      .resume-sheet,
+      .resume-sheet.resume-sheet--dark {
+        background: #ffffff !important;
+        color: #111827 !important;
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+        font-size: 9.4pt !important;
+        line-height: 1.38 !important;
+      }
+
+      .resume-sheet--dark .resume-name,
+      .resume-sheet--dark .resume-block-title,
+      .resume-sheet--dark .resume-contact-line a,
+      .resume-sheet--dark .resume-project-head a {
+        color: #1f4e79 !important;
+      }
+
+      .resume-sheet--dark .resume-header {
+        border-bottom-color: #1f4e79 !important;
+      }
+
+      .resume-sheet--dark .resume-block-title {
+        border-bottom-color: #cbd5e1 !important;
+      }
+
+      .resume-sheet--dark .resume-skill-list strong {
+        color: #0f172a !important;
+      }
+
+      .resume-sheet--dark .resume-contact-line,
+      .resume-sheet--dark .resume-edu-degree {
+        color: #374151 !important;
+      }
+    }
+
+    /* =========================================================
+       6. CONTACT & FOOTER
        ========================================================= */
     .contact-panel {
       background-color: var(--bg-surface);
@@ -974,6 +1273,7 @@
         <a href="#about">About</a>
         <a href="#skills">Skills</a>
         <a href="#projects">Projects</a>
+        <a href="#resume">Resume</a>
         <a href="#contact">Contact</a>
       </nav>
 
@@ -988,9 +1288,9 @@
     <section id="hero" class="hero">
       <div class="container hero-grid">
         <div class="hero-content">
-          <p class="hero-eyebrow">India · M.Sc. Maths (SVNIT '25) · Open to work</p>
+          <p class="hero-eyebrow">Surat, India · M.Sc. Maths (SVNIT '25) · Open to work</p>
 
-          <h1 class="hero-name">Amit Halder</h1>
+          <h1 id="hero-name" class="hero-name">Amit Halder</h1>
 
           <p class="hero-role-line">
             <span class="prompt-glyph" aria-hidden="true">&gt;</span>
@@ -1001,12 +1301,13 @@
             <span class="cursor-block" aria-hidden="true"></span>
           </p>
 
-          <p class="hero-summary">
-            I engineer production AI backends, multi-agent LangGraph workflows, enterprise RAG pipelines, and distributed microservices backed by a strong mathematical foundation.
+          <p id="hero-summary" class="hero-summary">
+            Developer with hands-on experience engineering production-style microservices, FastAPI and Node.js REST APIs, and multi-agent AI systems. Skilled in designing LangGraph and MCP workflows, RAG pipelines, Redis-backed caching/rate limiting, and containerized Docker, AWS deployments with automated CI/CD.
           </p>
 
           <div class="hero-actions">
             <a href="#projects" class="btn btn-primary">View Projects</a>
+            <a href="#resume" class="btn btn-secondary">Live Resume</a>
             <button
               type="button"
               id="copy-email-btn"
@@ -1032,7 +1333,6 @@
           >Blue pixel-dust portfolio portrait of Amit Halder</canvas>
           <figcaption class="hero-media-caption">
             <span>amit_halder</span>
-            <!-- <span>pixel · 10% px</span> -->
           </figcaption>
         </figure>
       </div>
@@ -1058,21 +1358,27 @@
             <div class="about-grid">
               <div>
                 <p class="about-bio">
-                  I am an AI &amp; Backend Developer and 2025 M.Sc. in Mathematics graduate from SVNIT (Sardar Vallabhbhai National Institute of Technology, Surat). My background in discrete mathematics, probability theory, and optimization shapes how I design reliable backend systems—combining clean API design, deterministic state machines, and scalable execution flows.
+                  I am an AI &amp; Backend Developer with an Integrated M.Sc. in Mathematics from SVNIT (Sardar Vallabhbhai National Institute of Technology, Surat, 2020–2025). My background in discrete mathematics, probability theory, and optimization shapes how I design reliable backend systems—combining clean API design, deterministic state machines, and scalable execution flows.
                 </p>
                 <p class="about-bio">
-                  I build end-to-end AI platforms from scratch: multi-tier Node.js and FastAPI microservices, LangGraph human-in-the-loop agent workflows with MCP tool servers, grounded RAG pipelines over Pinecone and Qdrant, and real-time YOLO11 computer vision systems deployed with Docker and AWS CI/CD.
+                  I build end-to-end AI platforms from scratch: multi-tier Node.js and FastAPI microservices, LangGraph human-in-the-loop agent workflows with MCP tool servers, grounded RAG pipelines over Pinecone and Qdrant, and real-time YOLO11n computer vision systems deployed with Docker and AWS CI/CD.
                 </p>
               </div>
 
-              <dl class="spec-list">
+              <dl
+                id="education-source"
+                class="spec-list"
+                data-institution="Sardar Vallabhbhai National Institute of Technology (NIT), Surat"
+                data-period="2020 – 2025"
+                data-degree="Master of Science ( Integrated ) in Mathematics"
+              >
                 <div class="spec-row">
                   <dt>Role</dt>
                   <dd>AI &amp; Backend Dev</dd>
                 </div>
                 <div class="spec-row">
                   <dt>Education</dt>
-                  <dd>M.Sc. Maths, SVNIT '25</dd>
+                  <dd>M.Sc. Maths, SVNIT (2020–2025)</dd>
                 </div>
                 <div class="spec-row">
                   <dt>Primary Stack</dt>
@@ -1080,7 +1386,7 @@
                 </div>
                 <div class="spec-row">
                   <dt>Location</dt>
-                  <dd>India</dd>
+                  <dd>Surat, India</dd>
                 </div>
               </dl>
             </div>
@@ -1090,7 +1396,7 @@
     </section>
 
     <!-- =========================================================
-         SECTION 3: SKILLS (Retro Progress Bars)
+         SECTION 3: SKILLS (Single Source of Truth for Skills + Live Resume)
          ========================================================= -->
     <section id="skills" aria-labelledby="skills-heading">
       <div class="container">
@@ -1101,101 +1407,74 @@
 
         <div class="skills-grid">
           <div class="skill-group">
-            <h3 class="skill-group-title">AI, Agents &amp; RAG Systems</h3>
+            <h3 class="skill-group-title">AI, LLM &amp; Data Stores</h3>
             <ul class="skill-list">
-              <li>
+              <li data-resume-group="AI &amp; LLM">
                 <div class="skill-meta">
-                  <span class="skill-name">LangGraph &amp; LangChain</span>
+                  <span class="skill-name">LangGraph, LangChain, RAG, Embeddings, MCP (Model Context Protocol)</span>
                   <span class="skill-level">92%</span>
                 </div>
-                <div class="meter-track" role="progressbar" aria-label="LangGraph and LangChain proficiency" aria-valuenow="92" aria-valuemin="0" aria-valuemax="100">
+                <div class="meter-track" role="progressbar" aria-label="LangGraph, LangChain, RAG, Embeddings and MCP proficiency" aria-valuenow="92" aria-valuemin="0" aria-valuemax="100">
                   <div class="meter-fill" style="width: 92%;"></div>
                 </div>
               </li>
-              <li>
+              <li data-resume-group="AI &amp; LLM">
                 <div class="skill-meta">
-                  <span class="skill-name">RAG, Qdrant &amp; Pinecone</span>
+                  <span class="skill-name">Gemini, Groq, Cohere, YOLO11n, OpenCV</span>
                   <span class="skill-level">90%</span>
                 </div>
-                <div class="meter-track" role="progressbar" aria-label="RAG, Qdrant and Pinecone proficiency" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100">
+                <div class="meter-track" role="progressbar" aria-label="Gemini, Groq, Cohere, YOLO11n and OpenCV proficiency" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100">
                   <div class="meter-fill" style="width: 90%;"></div>
                 </div>
               </li>
-              <li>
+              <li data-resume-group="Data Stores">
                 <div class="skill-meta">
-                  <span class="skill-name">LLM APIs (Gemini, Groq, Cohere)</span>
-                  <span class="skill-level">92%</span>
+                  <span class="skill-name">PostgreSQL, MongoDB, Redis, SQLite, Qdrant, Pinecone</span>
+                  <span class="skill-level">90%</span>
                 </div>
-                <div class="meter-track" role="progressbar" aria-label="LLM APIs proficiency" aria-valuenow="92" aria-valuemin="0" aria-valuemax="100">
-                  <div class="meter-fill" style="width: 92%;"></div>
-                </div>
-              </li>
-              <li>
-                <div class="skill-meta">
-                  <span class="skill-name">Model Context Protocol (MCP)</span>
-                  <span class="skill-level">88%</span>
-                </div>
-                <div class="meter-track" role="progressbar" aria-label="Model Context Protocol proficiency" aria-valuenow="88" aria-valuemin="0" aria-valuemax="100">
-                  <div class="meter-fill" style="width: 88%;"></div>
-                </div>
-              </li>
-              <li>
-                <div class="skill-meta">
-                  <span class="skill-name">Computer Vision (YOLO11, OpenCV)</span>
-                  <span class="skill-level">85%</span>
-                </div>
-                <div class="meter-track" role="progressbar" aria-label="Computer Vision proficiency" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100">
-                  <div class="meter-fill" style="width: 85%;"></div>
+                <div class="meter-track" role="progressbar" aria-label="Data Stores proficiency" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100">
+                  <div class="meter-fill" style="width: 90%;"></div>
                 </div>
               </li>
             </ul>
           </div>
 
           <div class="skill-group">
-            <h3 class="skill-group-title">Backend &amp; Cloud Infrastructure</h3>
+            <h3 class="skill-group-title">Backend, Cloud &amp; Security</h3>
             <ul class="skill-list">
-              <li>
+              <li data-resume-group="Programming">
                 <div class="skill-meta">
-                  <span class="skill-name">Python &amp; FastAPI</span>
+                  <span class="skill-name">Python, JavaScript, TypeScript, SQL</span>
                   <span class="skill-level">94%</span>
                 </div>
-                <div class="meter-track" role="progressbar" aria-label="Python and FastAPI proficiency" aria-valuenow="94" aria-valuemin="0" aria-valuemax="100">
+                <div class="meter-track" role="progressbar" aria-label="Programming languages proficiency" aria-valuenow="94" aria-valuemin="0" aria-valuemax="100">
                   <div class="meter-fill" style="width: 94%;"></div>
                 </div>
               </li>
-              <li>
+              <li data-resume-group="Backend &amp; APIs">
                 <div class="skill-meta">
-                  <span class="skill-name">Node.js, Express &amp; Microservices</span>
-                  <span class="skill-level">90%</span>
+                  <span class="skill-name">FastAPI, REST APIs, Node.js, Express.js, Microservices</span>
+                  <span class="skill-level">92%</span>
                 </div>
-                <div class="meter-track" role="progressbar" aria-label="Node.js, Express and Microservices proficiency" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100">
-                  <div class="meter-fill" style="width: 90%;"></div>
+                <div class="meter-track" role="progressbar" aria-label="Backend and APIs proficiency" aria-valuenow="92" aria-valuemin="0" aria-valuemax="100">
+                  <div class="meter-fill" style="width: 92%;"></div>
                 </div>
               </li>
-              <li>
+              <li data-resume-group="Cloud &amp; Engineering Tools">
                 <div class="skill-meta">
-                  <span class="skill-name">PostgreSQL, MongoDB &amp; Redis</span>
-                  <span class="skill-level">90%</span>
+                  <span class="skill-name">AWS (S3, EC2, ECR), Docker, GitHub Actions, CI/CD, LangSmith</span>
+                  <span class="skill-level">86%</span>
                 </div>
-                <div class="meter-track" role="progressbar" aria-label="PostgreSQL, MongoDB and Redis proficiency" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100">
-                  <div class="meter-fill" style="width: 90%;"></div>
+                <div class="meter-track" role="progressbar" aria-label="Cloud and Engineering Tools proficiency" aria-valuenow="86" aria-valuemin="0" aria-valuemax="100">
+                  <div class="meter-fill" style="width: 86%;"></div>
                 </div>
               </li>
-              <li>
+              <li data-resume-group="Security">
                 <div class="skill-meta">
-                  <span class="skill-name">Docker, AWS (S3, ECR, EC2) &amp; CI/CD</span>
-                  <span class="skill-level">85%</span>
-                </div>
-                <div class="meter-track" role="progressbar" aria-label="Docker, AWS and CI/CD proficiency" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100">
-                  <div class="meter-fill" style="width: 85%;"></div>
-                </div>
-              </li>
-              <li>
-                <div class="skill-meta">
-                  <span class="skill-name">Auth, OAuth2, JWT &amp; Razorpay APIs</span>
+                  <span class="skill-name">JWT, OAuth 2.0, Firebase Authentication, AES-256-GCM</span>
                   <span class="skill-level">88%</span>
                 </div>
-                <div class="meter-track" role="progressbar" aria-label="Auth, OAuth2, JWT and Razorpay APIs proficiency" aria-valuenow="88" aria-valuemin="0" aria-valuemax="100">
+                <div class="meter-track" role="progressbar" aria-label="Security proficiency" aria-valuenow="88" aria-valuemin="0" aria-valuemax="100">
                   <div class="meter-fill" style="width: 88%;"></div>
                 </div>
               </li>
@@ -1206,7 +1485,7 @@
     </section>
 
     <!-- =========================================================
-         SECTION 4: PROJECTS (5 Filterable Cards + Inspector Modal)
+         SECTION 4: PROJECTS (Single Source of Truth for Cards + Live Resume)
          ========================================================= -->
     <section id="projects" aria-labelledby="projects-heading">
       <div class="container">
@@ -1226,89 +1505,43 @@
         </div>
 
         <div class="projects-grid" id="projects-grid">
-          <!-- Project 1: StockOut-Detector -->
+          <!-- Project 1: DocuMind -->
           <article
             class="project-card"
-            data-category="rag-vision"
-            data-title="StockOut-Detector"
-            data-stack="Python · YOLO11 · OpenCV · SQLite · Streamlit"
-            data-summary="Real-time retail shelf stockout detection system using YOLO11n, shelf-row ROI zones, temporal alert debouncing, and a Streamlit dashboard."
-            data-details="Trained on a merged, deduplicated 2,087-image shelf dataset (0.7273 mAP@50 on the 214-image holdout test split at ~29.7 FPS on CPU). Supports images, videos, webcams, and RTSP streams with union-mask void coverage across shelf ROI polygons, N-frame persistence hysteresis, cooldowns, snapshot proof capture, and SQLite/JSONL alert logging."
+            data-category="rag-vision backend"
+            data-title="DocuMind – Document Intelligence Assistant"
+            data-stack="Python · FastAPI · LangGraph · Cohere · Pinecone · PostgreSQL · AWS S3 · Docker"
+            data-summary="Designed a Python / FastAPI document-Q&amp;A service with a LangGraph-powered RAG pipeline for input/output guardrails, tenant-namespaced Pinecone search with owner/group ACL filters, relevance gating and source-backed answers; generated 1,024-dimensional embeddings with Cohere Embed v3 and responses with Groq."
+            data-details="Added browser uploads to Amazon S3 through presigned URLs and PostgreSQL persistence for conversations, approvals, feedback and audit events; automated Docker delivery to Amazon ECR / EC2 with GitHub Actions and added LangSmith trace instrumentation."
           >
             <div>
-              <p class="project-kicker">01 · Computer Vision &amp; Alerts</p>
-              <h3 class="project-title">StockOut-Detector</h3>
+              <p class="project-kicker">01 · RAG &amp; FastAPI Backend</p>
+              <h3 class="project-title">DocuMind</h3>
               <p class="project-desc">
-                Real-time retail shelf void detector using YOLO11n, shelf-row ROI zones, N-frame alert debouncing, and SQLite logging.
+                Document intelligence Q&amp;A service with LangGraph guardrails, tenant-namespaced Pinecone ACL search, Cohere 1,024-dim embeddings, S3 presigned uploads, and AWS ECR/EC2 CI/CD.
               </p>
-              <p class="project-stack">Python · YOLO11 · OpenCV · SQLite · Streamlit</p>
+              <p class="project-stack">Python · FastAPI · LangGraph · Pinecone · Cohere · Docker</p>
             </div>
             <div class="project-actions">
               <button type="button" class="card-link card-link--accent inspect-btn">Inspect Spec</button>
-              <a href="https://github.com/amitkumh9529/StockOut-Detector" target="_blank" rel="noopener noreferrer" class="card-link" aria-label="Source code for StockOut-Detector">Source</a>
+              <a href="https://github.com/amitkumh9529/Docmind-RAG" target="_blank" rel="noopener noreferrer" class="card-link" aria-label="Source code for DocuMind">Source</a>
             </div>
           </article>
 
-          <!-- Project 2: REXAI -->
-          <article
-            class="project-card"
-            data-category="agents backend"
-            data-title="REXAI — Voice AI Widget Platform"
-            data-stack="Node.js · Express v5 · MongoDB · Gemini API · React 19"
-            data-summary="Multi-tenant AI voice assistant builder and one-line script widget powered by Google Gemini, Web Speech API, and Razorpay billing."
-            data-details="Built an Express v5 + Mongoose backend with Firebase Google Auth, HTTP-only JWT sessions, BYO Gemini API key validation and status tracking, public CORS-enabled widget endpoints (/api/assistant/config &amp; /ask), voice-activated route navigation, and Razorpay Pro subscriptions with HMAC-SHA256 verification."
-          >
-            <div>
-              <p class="project-kicker">02 · AI SaaS &amp; Backend</p>
-              <h3 class="project-title">REXAI</h3>
-              <p class="project-desc">
-                Multi-tenant voice AI assistant builder and one-line &lt;script&gt; widget with Gemini reasoning, voice navigation, and Razorpay billing.
-              </p>
-              <p class="project-stack">Node.js · Express v5 · MongoDB · Gemini API · React</p>
-            </div>
-            <div class="project-actions">
-              <button type="button" class="card-link card-link--accent inspect-btn">Inspect Spec</button>
-              <a href="https://github.com/amitkumh9529/RexAI" target="_blank" rel="noopener noreferrer" class="card-link" aria-label="Source code for REXAI">Source</a>
-            </div>
-          </article>
-
-          <!-- Project 3: AutoMate AI -->
-          <article
-            class="project-card"
-            data-category="agents backend"
-            data-title="AutoMate AI — Agentic MCP Workspace"
-            data-stack="LangGraph · MCP · Groq · Gemini Vision · Express 5 · MongoDB"
-            data-summary="Full-stack agentic AI workspace automating Gmail, Google Calendar, and Instagram with LangGraph HITL approval interrupts and an MCP server."
-            data-details="Implements ReAct-style LangGraph workflows bridged over stdio to an 8-tool MCP server secured by short-lived HS256 JWTs. Sensitive actions (sending emails, creating calendar events, publishing Instagram posts) pause with interrupt() approval cards, OAuth tokens are encrypted with AES-256-GCM, and credit usage is billed via Razorpay."
-          >
-            <div>
-              <p class="project-kicker">03 · Agentic AI &amp; MCP</p>
-              <h3 class="project-title">AutoMate AI</h3>
-              <p class="project-desc">
-                Agentic workspace automating Gmail, Calendar, and Instagram via LangGraph human-in-the-loop interrupts and an MCP tool server.
-              </p>
-              <p class="project-stack">LangGraph · MCP · Groq · Gemini Vision · Express 5 · MongoDB</p>
-            </div>
-            <div class="project-actions">
-              <button type="button" class="card-link card-link--accent inspect-btn">Inspect Spec</button>
-              <a href="https://github.com/amitkumh9529/Agentic-Automate-AI-Project" target="_blank" rel="noopener noreferrer" class="card-link" aria-label="Source code for AutoMate AI">Source</a>
-            </div>
-          </article>
-
-          <!-- Project 4: Kora AI -->
+          <!-- Project 2: Kora AI -->
           <article
             class="project-card"
             data-category="agents rag-vision backend"
-            data-title="Kora AI — Microservices AI Workspace"
-            data-stack="Node.js · LangGraph · Redis · Qdrant · MongoDB · AWS S3"
-            data-summary="5-tier microservices AI workspace featuring API Gateway, 8-agent LangGraph routing, Qdrant PDF RAG, Redis rate limiting, and live artifacts."
-            data-details="Decoupled Gateway, Auth, Chat, Multi-Agent Engine, and Billing microservices behind an Express reverse proxy. Routes across 8 specialized agents (Chat, Tavily Search, DeepSeek Coding with sandboxed Monaco/iframe preview, PDFKit/PptxGenJS generation on AWS S3, Vision, Qdrant PDF RAG, and Gemini multimodal analysis) with Redis sliding-window rate limits."
+            data-title="Kora AI – Distributed Multi-Agent Workspace"
+            data-stack="Node.js · Express · LangGraph · Redis · Qdrant · MongoDB · AWS S3"
+            data-summary="Structured a Node.js / Express backend into a five-tier microservices architecture (gateway, auth, chat, agent and billing), routing requests across eight specialized agents for search, coding, document generation, vision and PDF retrieval."
+            data-details="Combined Google GenAI embeddings with Qdrant retrieval; applied Redis sliding-window limits (20 chat / 5 generation requests per minute), seven-day session TTLs and ten-minute signed artifact URLs, integrated Razorpay billing with atomic credit deductions and HMAC-SHA256 webhook verification."
           >
             <div>
-              <p class="project-kicker">04 · Distributed Backend &amp; AI</p>
+              <p class="project-kicker">02 · Distributed Backend &amp; AI</p>
               <h3 class="project-title">Kora AI</h3>
               <p class="project-desc">
-                5-tier microservices AI workspace with API Gateway, 8-agent LangGraph routing, Qdrant RAG, Redis rate limits, and S3 artifacts.
+                Five-tier microservices backend routing requests across 8 specialized LangGraph agents with Qdrant RAG, Redis sliding-window rate limits, S3 signed URLs, and Razorpay billing.
               </p>
               <p class="project-stack">Node.js · LangGraph · Redis · Qdrant · MongoDB · AWS S3</p>
             </div>
@@ -1318,26 +1551,72 @@
             </div>
           </article>
 
-          <!-- Project 5: DocuMind -->
+          <!-- Project 3: Veloce AI -->
           <article
             class="project-card"
-            data-category="rag-vision backend"
-            data-title="DocuMind — Enterprise RAG Assistant"
-            data-stack="Python · FastAPI · LangGraph · Pinecone · Cohere · PostgreSQL · Docker"
-            data-summary="Enterprise knowledge assistant built with FastAPI, LangGraph guardrails, Cohere embeddings, Pinecone retrieval, S3 uploads, and AWS CI/CD."
-            data-details="Browser uploads documents directly to private Amazon S3 via presigned URLs; backend chunks and embeds with Cohere Embed v3 (1,024-dim) into Pinecone, orchestrates LangGraph RAG + deterministic guardrails with Groq LLM, persists conversations/audits in Supabase PostgreSQL, traces via LangSmith, and deploys Docker images to ECR/EC2 via GitHub Actions."
+            data-category="agents backend"
+            data-title="Veloce AI – Agentic Automation Workspace"
+            data-stack="LangGraph · MCP · Groq · Gemini Vision · Express · MongoDB"
+            data-summary="Exposed Gmail, Google Calendar and Instagram actions through an eight-tool stdio MCP server, authenticated backend-to-tool requests with two-minute HS256 JWTs validated by issuer, audience and user subject."
+            data-details="Added approval interrupts for sensitive actions, MongoDB-backed graph checkpoints and AES-256-GCM encryption for OAuth refresh tokens; integrated Google OAuth and multimodal image analysis."
           >
             <div>
-              <p class="project-kicker">05 · RAG &amp; FastAPI Backend</p>
-              <h3 class="project-title">DocuMind RAG</h3>
+              <p class="project-kicker">03 · Agentic AI &amp; MCP</p>
+              <h3 class="project-title">Veloce AI</h3>
               <p class="project-desc">
-                Enterprise document Q&amp;A backend with FastAPI, LangGraph guardrails, Cohere + Pinecone RAG, PostgreSQL memory, and AWS CI/CD.
+                Agentic automation workspace exposing Gmail, Calendar, and Instagram via an 8-tool stdio MCP server, 2-minute HS256 JWTs, HITL approval interrupts, and AES-256-GCM token encryption.
               </p>
-              <p class="project-stack">Python · FastAPI · LangGraph · Pinecone · Cohere · Docker</p>
+              <p class="project-stack">LangGraph · MCP · Groq · Gemini Vision · Express · MongoDB</p>
             </div>
             <div class="project-actions">
               <button type="button" class="card-link card-link--accent inspect-btn">Inspect Spec</button>
-              <a href="https://github.com/amitkumh9529/Docmind-RAG" target="_blank" rel="noopener noreferrer" class="card-link" aria-label="Source code for DocuMind RAG">Source</a>
+              <a href="https://github.com/amitkumh9529/Agentic-Automate-AI-Project" target="_blank" rel="noopener noreferrer" class="card-link" aria-label="Source code for Veloce AI">Source</a>
+            </div>
+          </article>
+
+          <!-- Project 4: StockOut-Detector -->
+          <article
+            class="project-card"
+            data-category="rag-vision"
+            data-title="StockOut-Detector – Retail Shelf Monitoring"
+            data-stack="Python · YOLO11n · OpenCV · SQLite · Streamlit"
+            data-summary="Curated a SHA-256-deduplicated dataset of 2,087 shelf images and 10,677 boxes, then trained YOLO11n; on a 214-image holdout split, recorded 0.7273 mAP@50, 0.7432 precision, 0.6361 recall, 0.6855 F1 and approximately 29.7 FPS."
+            data-details="Built image, video, webcam and RTSP inference with shelf-polygon ROI coverage, N-frame alert persistence, per-zone cooldowns and severity escalation; stored snapshot-backed alerts in SQLite / JSONL and surfaced review tools in a Streamlit dashboard."
+          >
+            <div>
+              <p class="project-kicker">04 · Computer Vision &amp; Alerts</p>
+              <h3 class="project-title">StockOut-Detector</h3>
+              <p class="project-desc">
+                YOLO11n shelf void detector trained on 2,087 images (0.7273 mAP@50, ~29.7 FPS) with ROI polygon coverage, N-frame alert persistence, SQLite/JSONL logging, and Streamlit UI.
+              </p>
+              <p class="project-stack">Python · YOLO11n · OpenCV · SQLite · Streamlit</p>
+            </div>
+            <div class="project-actions">
+              <button type="button" class="card-link card-link--accent inspect-btn">Inspect Spec</button>
+              <a href="https://github.com/amitkumh9529/StockOut-Detector" target="_blank" rel="noopener noreferrer" class="card-link" aria-label="Source code for StockOut-Detector">Source</a>
+            </div>
+          </article>
+
+          <!-- Project 5: REXAI -->
+          <article
+            class="project-card"
+            data-category="agents backend"
+            data-title="REXAI – Multi-Tenant Voice Assistant"
+            data-stack="Node.js · Express v5 · MongoDB · Gemini API · Web Speech API · React"
+            data-summary="Connected a multi-tenant API to a one-line JavaScript widget; validated user-supplied LLM keys and used the Web Speech API for speech recognition, synthesis and voice navigation across four themes."
+            data-details=""
+          >
+            <div>
+              <p class="project-kicker">05 · AI SaaS &amp; Voice Widget</p>
+              <h3 class="project-title">REXAI</h3>
+              <p class="project-desc">
+                Multi-tenant voice AI assistant API and one-line JavaScript widget with user-supplied LLM key validation and Web Speech API recognition, synthesis, and voice navigation across 4 themes.
+              </p>
+              <p class="project-stack">Node.js · Express v5 · MongoDB · Gemini API · React</p>
+            </div>
+            <div class="project-actions">
+              <button type="button" class="card-link card-link--accent inspect-btn">Inspect Spec</button>
+              <a href="https://github.com/amitkumh9529/RexAI" target="_blank" rel="noopener noreferrer" class="card-link" aria-label="Source code for REXAI">Source</a>
             </div>
           </article>
         </div>
@@ -1345,7 +1624,40 @@
     </section>
 
     <!-- =========================================================
-         SECTION 5: CONTACT
+         SECTION 5: LIVE RESUME (Automatically synced from code above)
+         ========================================================= -->
+    <section id="resume" aria-labelledby="resume-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Auto-Synced From Code</span>
+          <h2 id="resume-heading" class="section-title">Live Resume</h2>
+        </div>
+
+        <div class="resume-toolbar">
+          <span id="resume-sync-status" class="resume-sync-badge" aria-live="polite">
+            <span class="resume-sync-dot" aria-hidden="true"></span>
+            <span>Synced live from DOM code</span>
+          </span>
+
+          <div class="resume-toolbar-actions">
+            <button type="button" id="resume-theme-toggle" class="filter-btn" aria-pressed="false">Dark Theme</button>
+            <button type="button" id="copy-resume-btn" class="filter-btn">Copy Text</button>
+            <button type="button" id="print-resume-btn" class="btn btn-primary">Print / Save PDF</button>
+          </div>
+        </div>
+        <span id="resume-copy-feedback" class="copy-feedback" role="status" aria-live="polite"></span>
+
+        <article
+          id="live-resume-sheet"
+          class="resume-sheet"
+          data-portfolio-url="https://amitkumh9529.github.io/portfolio/"
+          aria-label="Live Resume of Amit Halder"
+        ></article>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 6: CONTACT
          ========================================================= -->
     <section id="contact" aria-labelledby="contact-heading">
       <div class="container">
@@ -1356,13 +1668,14 @@
 
         <div class="contact-panel">
           <p class="contact-lead">
-            Looking for help with AI agent architectures, RAG pipelines, or scalable backend services? Reach out directly by email or connect on GitHub and LinkedIn.
+            Looking for help with AI agent architectures, RAG pipelines, or scalable backend services? Reach out directly by email, phone, or connect on GitHub and LinkedIn.
           </p>
 
           <div class="contact-buttons">
-            <a href="mailto:amith3169@gmail.com" class="btn btn-primary">Send Email</a>
-            <a href="https://github.com/amitkumh9529" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">GitHub</a>
-            <a href="https://www.linkedin.com/in/amit-halder-8b2179197/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">LinkedIn</a>
+            <a id="contact-email" href="mailto:amith3169@gmail.com" class="btn btn-primary">Send Email</a>
+            <a id="contact-phone" href="tel:+919328445325" class="btn btn-secondary">+91 9328445325</a>
+            <a id="contact-github" href="https://github.com/amitkumh9529" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">GitHub</a>
+            <a id="contact-linkedin" href="https://www.linkedin.com/in/amit-halder-8b2179197/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">LinkedIn</a>
           </div>
         </div>
       </div>
@@ -1573,7 +1886,7 @@
       }
 
       /* ---------------------------------------------------------
-         5. Pixel-Dust Portfolio Portrait Renderer (Clear photo + 10% pixel effect)
+         5. Pixel-Dust Portfolio Portrait Renderer (Particle Fade-In + Multi-Path Fallback)
          --------------------------------------------------------- */
       function initPixelDustPortrait() {
         var canvas = document.getElementById('hero-pixel-dust');
@@ -1585,6 +1898,9 @@
         var size = canvas.width; // 320
         var dustSize = 3;
         var basePhotoCanvas = null;
+        var photoAlpha = prefersReducedMotion ? 1 : 0;
+        var fadeDurationMs = 1500;
+        var fadeStartTime = 0;
 
         var seed = 19940812;
         function rand() {
@@ -1592,21 +1908,34 @@
           return seed / 4294967296;
         }
 
-        // Subtle ~10% outer-edge pixel dust specks (keeps center face completely clear)
+        // Subtle outer-edge pixel dust specks (keeps center face completely clear)
         var dust = [];
+        var introParticles = [];
         var step = 5;
         for (var y = 4; y < size - 4; y += step) {
           for (var x = 4; x < size - 4; x += step) {
             var nx = (x - size * 0.5) / (size * 0.5);
             var ny = (y - size * 0.52) / (size * 0.5);
             var radial = Math.hypot(nx, ny);
-            // Only scatter sparse pixel dust near outer borders/backdrop
+            // Outer border dust specks
             if (radial > 0.72 && rand() < 0.14) {
               dust.push({
                 x: x,
                 y: y,
                 color: rand() > 0.84 ? '#bae6fd' : '#38bdf8',
                 baseAlpha: 0.25 + rand() * 0.45,
+                phase: rand() * Math.PI * 2
+              });
+            }
+            // Particle field for fade-in dissolve animation
+            if (rand() < 0.085) {
+              introParticles.push({
+                targetX: x,
+                targetY: y,
+                offsetX: (rand() - 0.5) * 44,
+                offsetY: (rand() - 0.5) * 44 - 14,
+                size: rand() > 0.6 ? 3 : 2,
+                color: rand() > 0.65 ? '#e2efff' : (rand() > 0.35 ? '#7dd3fc' : '#38bdf8'),
                 phase: rand() * Math.PI * 2
               });
             }
@@ -1667,8 +1996,28 @@
               bctx.fillRect(0, sy, size, 1);
             }
 
+            // 4. Soft radial edge vignette so portrait fades cleanly into pixel dust
+            if (typeof bctx.createRadialGradient === 'function') {
+              var grad = bctx.createRadialGradient(
+                size * 0.5, size * 0.48, size * 0.34,
+                size * 0.5, size * 0.5, size * 0.72
+              );
+              grad.addColorStop(0, 'rgba(4, 7, 17, 0)');
+              grad.addColorStop(1, 'rgba(4, 7, 17, 0.88)');
+              bctx.globalAlpha = 1;
+              bctx.fillStyle = grad;
+              bctx.fillRect(0, 0, size, size);
+            }
+
             basePhotoCanvas = base;
-            drawFrame(0);
+            if (prefersReducedMotion) {
+              photoAlpha = 1;
+              drawFrame(0);
+            } else {
+              photoAlpha = 0;
+              fadeStartTime = Date.now();
+              runFadeIn();
+            }
           } catch (_err) {
             basePhotoCanvas = null;
           }
@@ -1678,12 +2027,26 @@
           ctx.fillStyle = '#040711';
           ctx.fillRect(0, 0, size, size);
 
-          if (basePhotoCanvas) {
-            ctx.globalAlpha = 1;
+          if (basePhotoCanvas && photoAlpha > 0) {
+            ctx.globalAlpha = photoAlpha;
             ctx.drawImage(basePhotoCanvas, 0, 0);
           }
 
-          // 4. Subtle outer-perimeter pixel dust specks
+          // Particle dissolve overlay during photo fade-in (disperses as photo reaches 100%)
+          var particlePresence = basePhotoCanvas ? (1 - photoAlpha) : 0.75;
+          if (particlePresence > 0.02) {
+            for (var p = 0; p < introParticles.length; p++) {
+              var pt = introParticles[p];
+              var drift = prefersReducedMotion ? 0 : Math.sin(tick * 0.12 + pt.phase) * 2;
+              var px = pt.targetX + pt.offsetX * particlePresence + drift;
+              var py = pt.targetY + pt.offsetY * particlePresence;
+              ctx.globalAlpha = Math.max(0.05, particlePresence * 0.85);
+              ctx.fillStyle = pt.color;
+              ctx.fillRect(px, py, pt.size, pt.size);
+            }
+          }
+
+          // Subtle outer-perimeter pixel dust specks
           for (var i = 0; i < dust.length; i++) {
             var d = dust[i];
             var shimmer = prefersReducedMotion
@@ -1697,31 +2060,72 @@
           ctx.globalAlpha = 1;
         }
 
+        function runFadeIn() {
+          if (!basePhotoCanvas || photoAlpha >= 1) return;
+          var elapsed = Date.now() - fadeStartTime;
+          var progress = Math.min(1, elapsed / fadeDurationMs);
+          // Smooth cubic ease-out particle-to-portrait transition
+          photoAlpha = 1 - Math.pow(1 - progress, 3);
+          drawFrame(elapsed / 50);
+
+          if (progress < 1 && typeof window.requestAnimationFrame === 'function') {
+            window.requestAnimationFrame(runFadeIn);
+          } else {
+            photoAlpha = 1;
+            drawFrame(0);
+          }
+        }
+
         drawFrame(0);
 
         if (src && typeof Image === 'function') {
-          var img = new Image();
-          img.onload = function () {
-            if (typeof img.decode === 'function') {
-              img.decode().then(
-                function () { bakePhotoCanvas(img); },
-                function () { bakePhotoCanvas(img); }
-              );
-            } else {
-              bakePhotoCanvas(img);
+          var candidates = [src];
+          if (src.indexOf('./assets/') === 0) {
+            candidates.push('./public/' + src.slice(2));
+            candidates.push('/' + src.slice(2));
+          } else if (src.indexOf('../assets/') === 0) {
+            candidates.push('./' + src.slice(3));
+            candidates.push('./public/' + src.slice(3));
+          }
+
+          var attempt = 0;
+          function loadNextCandidate() {
+            if (attempt >= candidates.length) {
+              basePhotoCanvas = null;
+              return;
             }
-          };
-          img.onerror = function () {
-            basePhotoCanvas = null;
-          };
-          img.src = src;
+            var currentSrc = candidates[attempt++];
+            var img = new Image();
+            img.onload = function () {
+              if (typeof img.decode === 'function') {
+                img.decode().then(
+                  function () { bakePhotoCanvas(img); },
+                  function () { bakePhotoCanvas(img); }
+                );
+              } else {
+                bakePhotoCanvas(img);
+              }
+            };
+            img.onerror = function () {
+              if (attempt < candidates.length) {
+                loadNextCandidate();
+              } else {
+                basePhotoCanvas = null;
+              }
+            };
+            img.src = currentSrc;
+          }
+
+          loadNextCandidate();
         }
 
         if (!prefersReducedMotion) {
           var frameTick = 0;
           setInterval(function () {
             frameTick++;
-            drawFrame(frameTick);
+            if (!basePhotoCanvas || photoAlpha >= 1) {
+              drawFrame(frameTick);
+            }
           }, 220);
         }
       }
@@ -1825,12 +2229,268 @@
         }
       }
 
+      /* ---------------------------------------------------------
+         7. Live Resume Renderer (Auto-synced from DOM code)
+         --------------------------------------------------------- */
+      function initLiveResume() {
+        var sheet = document.getElementById('live-resume-sheet');
+        if (!sheet || typeof document.createElement !== 'function') return;
+
+        var syncStatus = document.getElementById('resume-sync-status');
+        var themeToggle = document.getElementById('resume-theme-toggle');
+        var copyBtn = document.getElementById('copy-resume-btn');
+        var printBtn = document.getElementById('print-resume-btn');
+        var copyFeedback = document.getElementById('resume-copy-feedback');
+
+        function escapeHtml(str) {
+          return String(str || '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
+        }
+
+        function textOf(id, fallback) {
+          var el = document.getElementById(id);
+          return el && el.textContent ? el.textContent.trim() : (fallback || '');
+        }
+
+        function hrefOf(id, fallback) {
+          var el = document.getElementById(id);
+          return el && typeof el.getAttribute === 'function'
+            ? (el.getAttribute('href') || fallback || '')
+            : (fallback || '');
+        }
+
+        function collectResumeData() {
+          var name = textOf('hero-name', 'Amit Halder').toUpperCase();
+          var summary = textOf('hero-summary', '');
+          var copyEmailEl = document.getElementById('copy-email-btn');
+          var email = (copyEmailEl && copyEmailEl.getAttribute('data-email')) ||
+            hrefOf('contact-email', '').replace(/^mailto:/i, '');
+          var phoneHref = hrefOf('contact-phone', '');
+          var phone = textOf('contact-phone', phoneHref.replace(/^tel:/i, ''));
+          var github = hrefOf('contact-github', '');
+          var linkedin = hrefOf('contact-linkedin', '');
+          var portfolioUrl = sheet.getAttribute('data-portfolio-url') || '';
+
+          // Group skills directly from #skills DOM items
+          var skillOrder = [];
+          var skillMap = {};
+          var skillNodes = Array.prototype.slice.call(
+            document.querySelectorAll('#skills [data-resume-group]')
+          );
+          skillNodes.forEach(function (li) {
+            var group = (li.getAttribute('data-resume-group') || '').trim();
+            if (!group) return;
+            var nameEl = typeof li.querySelector === 'function' ? li.querySelector('.skill-name') : null;
+            var itemsText = nameEl && nameEl.textContent ? nameEl.textContent.trim() : '';
+            if (!itemsText) return;
+            if (!skillMap[group]) {
+              skillMap[group] = [];
+              skillOrder.push(group);
+            }
+            skillMap[group].push(itemsText);
+          });
+
+          // Read projects directly from #projects .project-card DOM items
+          var cards = Array.prototype.slice.call(document.querySelectorAll('#projects .project-card'));
+          var projects = cards.map(function (card) {
+            var title = (card.getAttribute('data-title') || '').trim();
+            var linkEl = typeof card.querySelector === 'function' ? card.querySelector('a[href]') : null;
+            var url = linkEl && typeof linkEl.getAttribute === 'function' ? (linkEl.getAttribute('href') || '') : '';
+            var rawBullets = card.getAttribute('data-bullets');
+            var bullets = [];
+            if (rawBullets) {
+              bullets = rawBullets.split('|').map(function (b) { return b.trim(); }).filter(Boolean);
+            } else {
+              var s = (card.getAttribute('data-summary') || '').trim();
+              var d = (card.getAttribute('data-details') || '').trim();
+              if (s) bullets.push(s);
+              if (d) bullets.push(d);
+            }
+            return { title: title, url: url, bullets: bullets };
+          });
+
+          // Read education directly from #education-source DOM attributes
+          var eduEl = document.getElementById('education-source');
+          var education = {
+            institution: (eduEl && eduEl.getAttribute('data-institution')) || '',
+            period: (eduEl && eduEl.getAttribute('data-period')) || '',
+            degree: (eduEl && eduEl.getAttribute('data-degree')) || ''
+          };
+
+          return {
+            name: name,
+            phone: phone,
+            phoneHref: phoneHref,
+            email: email,
+            github: github,
+            linkedin: linkedin,
+            portfolioUrl: portfolioUrl,
+            summary: summary,
+            skillOrder: skillOrder,
+            skillMap: skillMap,
+            projects: projects,
+            education: education
+          };
+        }
+
+        function buildPlainText(data) {
+          var lines = [];
+          lines.push(data.name);
+          lines.push([data.phone, data.email, data.github, data.linkedin, data.portfolioUrl].filter(Boolean).join(' | '));
+          lines.push('');
+          lines.push('PROFESSIONAL SUMMARY');
+          lines.push(data.summary);
+          lines.push('');
+          lines.push('TECHNICAL SKILLS');
+          data.skillOrder.forEach(function (group) {
+            lines.push(group + ': ' + data.skillMap[group].join(', '));
+          });
+          lines.push('');
+          lines.push('PROJECTS');
+          data.projects.forEach(function (proj) {
+            lines.push(proj.title + (proj.url ? ' | ' + proj.url : ''));
+            proj.bullets.forEach(function (b) {
+              lines.push('- ' + b);
+            });
+          });
+          lines.push('');
+          lines.push('EDUCATION');
+          lines.push(data.education.institution + (data.education.period ? ' (' + data.education.period + ')' : ''));
+          lines.push(data.education.degree);
+          return lines.join('\n');
+        }
+
+        function renderResume() {
+          var data = collectResumeData();
+
+          var contactParts = [];
+          if (data.phone) {
+            contactParts.push('<a href="' + escapeHtml(data.phoneHref || ('tel:' + data.phone)) + '">' + escapeHtml(data.phone) + '</a>');
+          }
+          if (data.email) {
+            contactParts.push('<a href="mailto:' + escapeHtml(data.email) + '">' + escapeHtml(data.email) + '</a>');
+          }
+          if (data.github) {
+            contactParts.push('<a href="' + escapeHtml(data.github) + '" target="_blank" rel="noopener noreferrer">GitHub</a>');
+          }
+          if (data.linkedin) {
+            contactParts.push('<a href="' + escapeHtml(data.linkedin) + '" target="_blank" rel="noopener noreferrer">LinkedIn</a>');
+          }
+          if (data.portfolioUrl) {
+            contactParts.push('<a href="' + escapeHtml(data.portfolioUrl) + '" target="_blank" rel="noopener noreferrer">Portfolio</a>');
+          }
+
+          var skillsHtml = data.skillOrder.map(function (group) {
+            return '<li><strong>' + escapeHtml(group) + ':</strong> ' + escapeHtml(data.skillMap[group].join(', ')) + '</li>';
+          }).join('');
+
+          var projectsHtml = data.projects.map(function (proj) {
+            var bulletsHtml = proj.bullets.map(function (b) {
+              return '<li>' + escapeHtml(b) + '</li>';
+            }).join('');
+            return (
+              '<div class="resume-project-item">' +
+                '<div class="resume-project-head">' +
+                  '<strong>' + escapeHtml(proj.title) + '</strong>' +
+                  (proj.url ? '<a href="' + escapeHtml(proj.url) + '" target="_blank" rel="noopener noreferrer">GitHub</a>' : '') +
+                '</div>' +
+                (bulletsHtml ? '<ul class="resume-project-bullets">' + bulletsHtml + '</ul>' : '') +
+              '</div>'
+            );
+          }).join('');
+
+          sheet.innerHTML =
+            '<div class="resume-header">' +
+              '<h3 class="resume-name">' + escapeHtml(data.name) + '</h3>' +
+              '<p class="resume-contact-line">' + contactParts.join(' <span aria-hidden="true">|</span> ') + '</p>' +
+            '</div>' +
+            '<div class="resume-block">' +
+              '<h4 class="resume-block-title">Professional Summary</h4>' +
+              '<p class="resume-summary-text">' + escapeHtml(data.summary) + '</p>' +
+            '</div>' +
+            '<div class="resume-block">' +
+              '<h4 class="resume-block-title">Technical Skills</h4>' +
+              '<ul class="resume-skill-list">' + skillsHtml + '</ul>' +
+            '</div>' +
+            '<div class="resume-block">' +
+              '<h4 class="resume-block-title">Projects</h4>' +
+              projectsHtml +
+            '</div>' +
+            '<div class="resume-block">' +
+              '<h4 class="resume-block-title">Education</h4>' +
+              '<div class="resume-edu-row">' +
+                '<strong>' + escapeHtml(data.education.institution) + '</strong>' +
+                '<span>' + escapeHtml(data.education.period) + '</span>' +
+              '</div>' +
+              '<p class="resume-edu-degree">' + escapeHtml(data.education.degree) + '</p>' +
+            '</div>';
+
+          if (syncStatus) {
+            var syncText = 'Synced live from DOM · ' + data.projects.length + ' Projects · ' + data.skillOrder.length + ' Skill Groups';
+            var spans = typeof syncStatus.querySelectorAll === 'function' ? syncStatus.querySelectorAll('span') : [];
+            if (spans.length > 1) {
+              spans[1].textContent = syncText;
+            } else {
+              syncStatus.textContent = syncText;
+            }
+          }
+
+          return data;
+        }
+
+        var latestData = renderResume();
+
+        if (themeToggle) {
+          themeToggle.addEventListener('click', function () {
+            var isDark = sheet.classList ? sheet.classList.toggle('resume-sheet--dark') : false;
+            themeToggle.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+            themeToggle.textContent = isDark ? 'Paper Theme' : 'Dark Theme';
+          });
+        }
+
+        if (printBtn) {
+          printBtn.addEventListener('click', function () {
+            if (typeof window.print === 'function') {
+              window.print();
+            }
+          });
+        }
+
+        if (copyBtn) {
+          var copyTimer = null;
+          copyBtn.addEventListener('click', function () {
+            latestData = renderResume();
+            var plain = buildPlainText(latestData);
+            function showMsg(msg) {
+              if (!copyFeedback) return;
+              copyFeedback.textContent = msg;
+              if (copyTimer) clearTimeout(copyTimer);
+              copyTimer = setTimeout(function () {
+                copyFeedback.textContent = '';
+              }, 3500);
+            }
+            if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+              navigator.clipboard.writeText(plain).then(
+                function () { showMsg('Copied live resume text'); },
+                function () { showMsg('Resume ready to copy'); }
+              );
+            } else {
+              showMsg('Resume synced');
+            }
+          });
+        }
+      }
+
       initTypingEffect();
       initProjectFilter();
       initProjectDialog();
       initCopyEmail();
       initPixelDustPortrait();
       initSnowfall();
+      initLiveResume();
     })();
   </script>
 </body>

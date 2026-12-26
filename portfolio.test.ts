@@ -23,6 +23,8 @@ test('index.html includes all 5 required sections and accessibility landmarks', 
   assert.match(html, /<section id="about"/);
   assert.match(html, /<section id="skills"/);
   assert.match(html, /<section id="projects"/);
+  assert.match(html, /<section id="resume"/);
+  assert.match(html, /id="live-resume-sheet"/);
   assert.match(html, /<section id="contact"/);
   assert.match(html, /<footer class="site-footer">/);
   assert.doesNotMatch(html, /class="brand-pixel-icon"/);
@@ -316,4 +318,127 @@ test('snowfall canvas renders animated particles cleanly and respects reduced mo
   };
   vm.runInNewContext(scriptMatch[1], reducedSandbox);
   assert.equal(reducedRafCalled, false);
+});
+
+test('portrait loader retries fallback paths and live resume syncs directly from DOM', () => {
+  const scriptMatch = html.match(/<script>([\s\S]*?)<\/script>/);
+  assert.ok(scriptMatch && scriptMatch[1]);
+
+  const attemptedSrcs: string[] = [];
+  const mockCtx = {
+    fillStyle: '#000',
+    globalAlpha: 1,
+    imageSmoothingEnabled: true,
+    fillRect() {},
+    drawImage() {},
+    createRadialGradient: () => ({addColorStop() {}}),
+  };
+
+  const heroCanvas = {
+    width: 320,
+    height: 320,
+    getAttribute: (name: string) => (name === 'data-src' ? './assets/aistudio/amit_photo_7739cf7f.png' : null),
+    getContext: () => mockCtx,
+  };
+
+  const sheetEl: any = {
+    innerHTML: '',
+    attributes: {'data-portfolio-url': 'https://amitkumh9529.github.io/portfolio/'},
+    getAttribute(name: string) {
+      return this.attributes[name] ?? null;
+    },
+  };
+  const syncStatus: any = {textContent: ''};
+  const printBtn: any = {
+    _fn: null,
+    addEventListener(_t: string, fn: () => void) { this._fn = fn; },
+  };
+  let printed = false;
+
+  const skillItem = {
+    getAttribute: (n: string) => (n === 'data-resume-group' ? 'AI & LLM' : null),
+    querySelector: () => ({textContent: 'LangGraph, RAG'}),
+  };
+  const projectCard = {
+    getAttribute: (n: string) => {
+      if (n === 'data-title') return 'Custom Live Project';
+      if (n === 'data-summary') return 'Achieved 99.5% uptime across APIs.';
+      if (n === 'data-details') return 'Scaled with Docker and Redis.';
+      return null;
+    },
+    querySelector: () => ({getAttribute: () => 'https://github.com/amitkumh9529/Custom'}),
+  };
+
+  const byId: Record<string, any> = {
+    'hero-pixel-dust': heroCanvas,
+    'live-resume-sheet': sheetEl,
+    'resume-sync-status': syncStatus,
+    'print-resume-btn': printBtn,
+    'hero-name': {textContent: 'Amit Halder'},
+    'hero-summary': {textContent: 'Backend & AI developer summary'},
+    'copy-email-btn': {getAttribute: () => 'amith3169@gmail.com', addEventListener() {}},
+    'contact-phone': {textContent: '+91 9328445325', getAttribute: () => 'tel:+919328445325'},
+    'contact-github': {getAttribute: () => 'https://github.com/amitkumh9529'},
+    'contact-linkedin': {getAttribute: () => 'https://www.linkedin.com/in/amit-halder-8b2179197/'},
+    'education-source': {
+      getAttribute: (n: string) => {
+        if (n === 'data-institution') return 'SVNIT Surat';
+        if (n === 'data-period') return '2020 – 2025';
+        if (n === 'data-degree') return 'M.Sc. Mathematics';
+        return null;
+      },
+    },
+  };
+
+  const createdImgs: any[] = [];
+  const sandbox: any = {
+    window: {
+      matchMedia: () => ({matches: false}),
+      print: () => { printed = true; },
+      requestAnimationFrame: () => 1,
+    },
+    document: {
+      getElementById: (id: string) => byId[id] ?? null,
+      querySelectorAll: (sel: string) => {
+        if (sel === '#skills [data-resume-group]') return [skillItem];
+        if (sel === '#projects .project-card') return [projectCard];
+        return [];
+      },
+      createElement: () => ({width: 320, height: 320, getContext: () => mockCtx}),
+    },
+    Image: function MockImage(this: any) {
+      createdImgs.push(this);
+      Object.defineProperty(this, 'src', {
+        set(val: string) {
+          attemptedSrcs.push(val);
+        },
+      });
+    },
+    navigator: {},
+    setTimeout,
+    clearTimeout,
+    setInterval: () => 1,
+  };
+
+  vm.runInNewContext(scriptMatch[1], sandbox);
+  assert.equal(attemptedSrcs[0], './assets/aistudio/amit_photo_7739cf7f.png');
+  // Simulate primary path failing -> fallback to ./public/assets/...
+  createdImgs[0].onerror();
+  assert.equal(attemptedSrcs[1], './public/assets/aistudio/amit_photo_7739cf7f.png');
+
+  // Simulate fallback load succeeding
+  createdImgs[1].complete = true;
+  createdImgs[1].naturalWidth = 512;
+  createdImgs[1].onload();
+
+  // Verify live resume synced from DOM
+  assert.match(sheetEl.innerHTML, /AMIT HALDER/);
+  assert.match(sheetEl.innerHTML, /Custom Live Project/);
+  assert.match(sheetEl.innerHTML, /Achieved 99\.5% uptime across APIs\./);
+  assert.match(sheetEl.innerHTML, /LangGraph, RAG/);
+  assert.match(sheetEl.innerHTML, /SVNIT Surat/);
+  assert.match(syncStatus.textContent, /1 Projects · 1 Skill Groups/);
+
+  printBtn._fn();
+  assert.equal(printed, true);
 });

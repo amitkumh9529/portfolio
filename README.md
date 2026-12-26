@@ -10,7 +10,8 @@ A dark midnight-blue retro developer portfolio for **Amit Halder** (AI & Backend
 
 - **Dark Midnight-Blue Aesthetic:** Deep navy-dark canvas (`#060913`) with cool sky-blue accents (`#38bdf8`), subtle scanline overlay, `VT323` display headings, and `IBM Plex Mono` body typography.
 - **Ambient Snowfall Particles:** Full-viewport HTML5 `<canvas>` snowfall effect with multi-depth icy white/blue flakes, wind sway, DPR scaling, and automatic pause under `prefers-reduced-motion`.
-- **Pixel-Dust Portrait Canvas:** Renders a local portrait image (`public/assets/aistudio/amit_photo_7739cf7f.png`) onto an HTML5 `<canvas>` with subtle outer-edge pixel dust specks and cool blue tinting.
+- **Pixel-Dust Portrait Canvas:** Renders a local portrait image (`public/assets/aistudio/amit_photo_7739cf7f.png`) with multi-path fallback (`./assets/...` and `./public/assets/...`), a smooth particle-dissolve fade-in, soft radial edge vignette, and cool blue dust specks.
+- **Live Auto-Synced Resume:** Embedded `#resume` section that reads directly from the portfolio DOM (summary, skills, projects, education, and contact links) so any code edit updates the live resume, complete with Paper/Dark toggle, plain-text copy, and single-page `@media print` PDF export.
 - **Interactive Vanilla JS Controls:**
   - Role typing animation in the hero section.
   - Multi-category project filter (`All`, `AI & Agents`, `RAG & Vision`, `Backend`) with live result counter.
@@ -24,11 +25,11 @@ A dark midnight-blue retro developer portfolio for **Amit Halder** (AI & Backend
 
 | # | Project | Focus | Repository |
 | --- | --- | --- | --- |
-| 01 | **StockOut-Detector** | YOLO11n retail shelf void detection, ROI zones, $N$-frame alert persistence & Streamlit dashboard | [amitkumh9529/StockOut-Detector](https://github.com/amitkumh9529/StockOut-Detector) |
-| 02 | **REXAI** | Multi-tenant voice AI assistant builder & embeddable `<script>` widget with Gemini & Razorpay | [amitkumh9529/RexAI](https://github.com/amitkumh9529/RexAI) |
-| 03 | **AutoMate AI** | Agentic workspace automating Gmail, Calendar & Instagram via LangGraph HITL & MCP server | [amitkumh9529/Agentic-Automate-AI-Project](https://github.com/amitkumh9529/Agentic-Automate-AI-Project) |
-| 04 | **Kora AI** | 5-tier microservices AI workspace with 8-agent LangGraph routing, Qdrant RAG & Redis rate limiting | [amitkumh9529/KORAAI](https://github.com/amitkumh9529/KORAAI) |
-| 05 | **DocuMind RAG** | FastAPI enterprise RAG assistant with LangGraph guardrails, Cohere, Pinecone, S3 & AWS CI/CD | [amitkumh9529/Docmind-RAG](https://github.com/amitkumh9529/Docmind-RAG) |
+| 01 | **DocuMind** | FastAPI enterprise RAG assistant with LangGraph guardrails, Cohere, Pinecone ACL search, S3 & AWS CI/CD | [amitkumh9529/Docmind-RAG](https://github.com/amitkumh9529/Docmind-RAG) |
+| 02 | **Kora AI** | 5-tier microservices AI workspace with 8-agent LangGraph routing, Qdrant RAG & Redis rate limiting | [amitkumh9529/KORAAI](https://github.com/amitkumh9529/KORAAI) |
+| 03 | **Veloce AI** | Agentic workspace automating Gmail, Calendar & Instagram via an 8-tool stdio MCP server & HITL interrupts | [amitkumh9529/Agentic-Automate-AI-Project](https://github.com/amitkumh9529/Agentic-Automate-AI-Project) |
+| 04 | **StockOut-Detector** | YOLO11n retail shelf void detection (`0.7273 mAP@50`, `~29.7 FPS`), ROI zones, N-frame alert persistence & Streamlit UI | [amitkumh9529/StockOut-Detector](https://github.com/amitkumh9529/StockOut-Detector) |
+| 05 | **REXAI** | Multi-tenant voice AI assistant builder & embeddable `<script>` widget with Gemini & Web Speech API | [amitkumh9529/RexAI](https://github.com/amitkumh9529/RexAI) |
 
 ---
 
